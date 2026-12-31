@@ -1,0 +1,18 @@
+import jwt from 'jsonwebtoken';
+import { env } from '../config/env.js';
+
+export function signAuthToken(user) {
+  return jwt.sign(
+    {
+      sub: user.id,
+      email: user.email,
+      firebase_uid: user.firebase_uid || null,
+    },
+    env.jwt.secret,
+    { expiresIn: env.jwt.expiresIn }
+  );
+}
+
+export function verifyAuthToken(token) {
+  return jwt.verify(token, env.jwt.secret);
+}

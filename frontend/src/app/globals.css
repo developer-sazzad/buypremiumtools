@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 15px;
+    font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  }
+  body {
+    @apply bg-[#F8F9FB] text-zinc-900 antialiased leading-relaxed;
+    font-size: 14px;
+  }
+}
+
+/* Enforce crisp 14px minimum readable typography without inflating badges/tables */
+@layer utilities {
+  .text-xs {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+  .text-sm {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  0% { opacity: 0; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 6.5s ease-in-out 1.2s infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-zinc-200/90 shadow-[0_1px_2px_rgba(0,0,0,0.03)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-base font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-base font-medium text-zinc-700 transition-colors duration-150 hover:bg-zinc-50 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 disabled:opacity-50;
+  }
+
+  .btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-base font-semibold text-white transition-colors duration-150 hover:bg-emerald-700 disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2.5 text-base font-semibold text-white transition-colors duration-150 hover:bg-rose-700 disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-base text-zinc-900 placeholder-zinc-400 transition-colors focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10;
+  }
+}
+
+/* =====================================================================
+   CLEAN ENTERPRISE DASHBOARD — LIGHT & DARK MODE (Stripe / Linear Style)
+   Zero neon glows, zero gimmicky gradients — crisp borders & typography
+   ===================================================================== */
+.dash-light {
+  background-color: #f8f9fb;
+  color: #18181b;
+}
+
+.dash-dark {
+  background-color: #09090b;
+  color: #fafafa;
+}
+
+.dash-dark .card {
+  background-color: #111114;
+  border-color: #27272a;
+  box-shadow: none;
+  color: #fafafa;
+}
+
+.dash-dark h1,
+.dash-dark h2,
+.dash-dark h3,
+.dash-dark .text-slate-900,
+.dash-dark .text-slate-800,
+.dash-dark .text-zinc-900 {
+  color: #fafafa;
+}
+
+.dash-dark .text-slate-700,
+.dash-dark .text-slate-600,
+.dash-dark .text-zinc-700,
+.dash-dark .text-zinc-600 {
+  color: #d4d4d8;
+}
+
+.dash-dark .text-slate-500,
+.dash-dark .text-slate-400,
+.dash-dark .text-zinc-500,
+.dash-dark .text-zinc-400 {
+  color: #a1a1aa;
+}
+
+.dash-dark .bg-slate-50,
+.dash-dark .bg-slate-50\/70,
+.dash-dark .bg-slate-100,
+.dash-dark .bg-zinc-50,
+.dash-dark .bg-zinc-100 {
+  background-color: #18181b;
+}
+
+.dash-dark .border-slate-100,
+.dash-dark .border-slate-200,
+.dash-dark .border-zinc-200 {
+  border-color: #27272a;
+}
+
+.dash-dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dash-dark .divide-zinc-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #27272a;
+}
+
+.dash-dark tr:hover {
+  background-color: #18181b;
+}
+
+.dash-dark .input-field {
+  background-color: #09090b;
+  border-color: #27272a;
+  color: #fafafa;
+}
+
+.dash-dark .input-field::placeholder {
+  color: #71717a;
+}
+
+.dash-dark .input-field:focus {
+  border-color: #52525b;
+}
+
+.dash-dark .btn-primary {
+  background-color: #fafafa;
+  color: #09090b;
+}
+
+.dash-dark .btn-primary:hover {
+  background-color: #e4e4e7;
+}
+
+.dash-dark .btn-secondary {
+  background-color: #18181b;
+  border-color: #27272a;
+  color: #e4e4e7;
+}
+
+.dash-dark .btn-secondary:hover {
+  background-color: #27272a;
+}
+
+/* Customer Dashboard Dark Mode Sync (toggled via Header Sun/Moon -> html.dark) */
+.dark .customer-portal .card {
+  background-color: #111116;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  color: #fafafa;
+}
+
+.dark .customer-portal h1,
+.dark .customer-portal h2,
+.dark .customer-portal h3,
+.dark .customer-portal .text-slate-900,
+.dark .customer-portal .text-slate-800,
+.dark .customer-portal .text-zinc-900 {
+  color: #fafafa;
+}
+
+.dark .customer-portal .text-slate-700,
+.dark .customer-portal .text-slate-600,
+.dark .customer-portal .text-zinc-700,
+.dark .customer-portal .text-zinc-600 {
+  color: #d4d4d8;
+}
+
+.dark .customer-portal .text-slate-500,
+.dark .customer-portal .text-slate-400,
+.dark .customer-portal .text-zinc-500,
+.dark .customer-portal .text-zinc-400 {
+  color: #a1a1aa;
+}
+
+.dark .customer-portal .bg-white {
+  background-color: #111116;
+}
+
+.dark .customer-portal .bg-slate-50,
+.dark .customer-portal .bg-slate-50\/70,
+.dark .customer-portal .bg-slate-100,
+.dark .customer-portal .bg-zinc-50,
+.dark .customer-portal .bg-zinc-100 {
+  background-color: #18181b;
+}
+
+.dark .customer-portal .border-slate-100,
+.dark .customer-portal .border-slate-200,
+.dark .customer-portal .border-zinc-100,
+.dark .customer-portal .border-zinc-200 {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .customer-portal .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dark .customer-portal .divide-zinc-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .customer-portal .input-field {
+  background-color: #09090b;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #fafafa;
+}
+
+.dark .customer-portal .input-field::placeholder {
+  color: #71717a;
+}
+
+.dark .customer-portal .btn-primary {
+  background-color: #f97316;
+  color: #ffffff;
+}
+
+.dark .customer-portal .btn-primary:hover {
+  background-color: #ea580c;
+}
+
+.dark .customer-portal .btn-secondary {
+  background-color: #18181b;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+}
+
+.dark .customer-portal .btn-secondary:hover {
+  background-color: #27272a;
+}
